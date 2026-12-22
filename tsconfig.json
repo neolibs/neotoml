@@ -1,10 +1,4 @@
 {
   "extends": "@gameroman/config/ts/isolated",
-  "compilerOptions": {
-    "declaration": true,
-    "isolatedDeclarations": true,
-
-    "types": ["bun"]
-  },
-  "include": ["**/src/*.ts"]
+  "include": ["src"]
 }

@@ -1,23 +1,35 @@
 {
-  "private": true,
-  "workspaces": {
-    "packages": [
-      "packages/*"
-    ]
+  "name": "neotoml",
+  "version": "0.0.1",
+  "license": "(MIT AND BSD-3-Clause)",
+  "author": "gameroman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neolibs/neotoml.git"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
   "scripts": {
-    "lint": "oxlint",
-    "format": "oxfmt",
-    "test": "bun test --dots",
-    "build": "bun run --parallel --filter='./packages/**' build"
+    "format": "bun fmt",
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
   },
   "devDependencies": {
     "@gameroman/config": "0.3.0",
-    "@types/bun": "1.4.4",
-    "oxfmt": "0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
-    "typescript": "7.0.2"
+    "smol-toml": "1.9.1",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "inlinedDependencies": {
+    "smol-toml": "1.9.1"
   }
 }
